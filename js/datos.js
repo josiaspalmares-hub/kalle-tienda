@@ -55,5 +55,5 @@ export const zapatos = [
 export { dolares } from './moneda.js';
 
 export function enlaceWhatsApp(texto) {
-  return `https://wa.me/?text=${encodeURIComponent(texto)}`;
+  return `https://wa.me/584223243034?text=${encodeURIComponent('[Demo KALLE] ' + texto)}`;
 }

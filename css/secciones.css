@@ -399,6 +399,13 @@
 .comentar__titulo { margin: 0 0 10px; font-size: clamp(30px, 3.4vw, 46px); font-weight: 800; font-stretch: 70%; line-height: 1; text-transform: uppercase; }
 .comentar__titulo em { text-transform: none; color: var(--naranja-oscuro); }
 .comentar__nota { margin: 0; color: var(--gris); }
+.comentar__datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0 0; padding: 0; list-style: none; }
+.comentar__datos li { border-top: 2px solid var(--tinta); padding-top: 10px; }
+.comentar__datos b { display: block; font-size: clamp(26px, 2.6vw, 36px); font-weight: 900; font-stretch: 62%; line-height: 1; }
+.comentar__datos span { font-size: 12px; color: var(--gris); }
+.comentar__fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 24px; }
+.comentar__fotos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; display: block; }
+.comentar__pie { margin: 14px 0 0; font-size: 13px; color: var(--gris); }
 .formulario { display: grid; grid-template-columns: 1fr auto; gap: 14px 20px; align-items: end; }
 .campo { display: grid; gap: 6px; margin: 0; padding: 0; border: 0; font-size: 13px; font-weight: 600; }
 .campo--ancho, .formulario .aviso, .formulario .boton { grid-column: 1 / -1; }
@@ -543,7 +550,7 @@
 }
 @media (max-width: 640px) {
   .anuncio__texto { display: none; }
-  .anuncio::before { content: 'Próximo drop en'; }
+  .anuncio::before { content: 'Próximo drop: hoy'; }
   .sello { top: auto; bottom: 30%; width: 84px; height: 84px; }
   .catalogo__barra { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
   .pestanas { min-width: 0; flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(var(--margen) * -1); padding: 0 var(--margen); scrollbar-width: none; }

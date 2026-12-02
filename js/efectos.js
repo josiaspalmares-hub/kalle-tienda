@@ -4,31 +4,6 @@ import { avisar } from './aviso.js';
 const reducirMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const conCursor = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-// ---- Cuenta regresiva (viernes 7:00 PM) ----
-const reloj = document.querySelector('[data-cuenta-regresiva]');
-
-function proximoDrop(ahora) {
-  const drop = new Date(ahora);
-  drop.setHours(19, 0, 0, 0);
-  const diasHastaViernes = (5 - ahora.getDay() + 7) % 7;
-  drop.setDate(drop.getDate() + diasHastaViernes);
-  if (drop <= ahora) drop.setDate(drop.getDate() + 7);
-  return drop;
-}
-
-function pintarReloj() {
-  const ahora = new Date();
-  let resto = Math.floor((proximoDrop(ahora) - ahora) / 1000);
-  const dias = Math.floor(resto / 86400); resto %= 86400;
-  const horas = Math.floor(resto / 3600); resto %= 3600;
-  const minutos = Math.floor(resto / 60);
-  const segundos = resto % 60;
-  const dos = (n) => String(n).padStart(2, '0');
-  reloj.textContent = `${dias}d ${dos(horas)}h ${dos(minutos)}m ${dos(segundos)}s`;
-}
-pintarReloj();
-setInterval(pintarReloj, 1000);
-
 // ---- Barra de progreso ----
 const barra = document.querySelector('[data-progreso]');
 function pintarProgreso() {
